@@ -17,13 +17,34 @@ DEPO = "eyarslan/isg-paylasim"
 API = "https://graph.facebook.com/" + json.load(open("ayarlar.json", encoding="utf-8")).get("graph_api_surumu", "v23.0")
 GEREKLI = {"instagram_basic", "instagram_content_publish", "pages_show_list", "pages_read_engagement"}
 
-token = getpass.getpass("Meta erişim anahtarını (token) yapıştırın ve Enter'a basın (ekranda görünmez): ").strip()
-if not token:
-    raise SystemExit("Token girilmedi.")
+def _temizle(t: str) -> str:
+    """Birden çok kez yapıştırılmışsa tek kopyasını al (Meta token'ları 'EAA' ile başlar)."""
+    t = "".join(t.split())
+    parcalar = [p for p in t.split("EAA") if p]
+    if len(parcalar) > 1 and len(set(parcalar)) == 1:
+        return "EAA" + parcalar[0]
+    return t
+
+
+# Önce panoya bakılır: Meta'da 'Kopyala'ya basmak yeterli, hiçbir şey yapıştırmanız gerekmez.
+pano = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-Clipboard -Raw"],
+                      capture_output=True, text=True).stdout or ""
+token = _temizle(pano)
+if token.startswith("EAA") and len(token) > 50:
+    print("Panoda Meta token'ı bulundu (ekrana yazılmaz).")
+else:
+    token = _temizle(getpass.getpass("Panoda token yok. Meta'da 'Kopyala'ya basın, sonra buraya BİR KEZ yapıştırıp "
+                                     "Enter'a basın (ekranda görünmez): "))
+if not token.startswith("EAA") or len(token) < 50:
+    raise SystemExit("Geçerli bir token alınamadı. Meta'da 'Kopyala'ya basıp tekrar deneyin.")
+
+
+def _gizle(metin) -> str:
+    return str(metin).replace(token, "[TOKEN]")
 
 izin = requests.get(f"{API}/me/permissions", params={"access_token": token}, timeout=30).json()
 if "error" in izin:
-    raise SystemExit(f"Token geçersiz görünüyor: {izin['error'].get('message')}")
+    raise SystemExit(f"Token geçersiz görünüyor: {_gizle(izin['error'].get('message'))}")
 verilen = {p["permission"] for p in izin.get("data", []) if p.get("status") == "granted"}
 eksik = GEREKLI - verilen
 if eksik:
@@ -32,7 +53,7 @@ if eksik:
 sayfalar = requests.get(f"{API}/me/accounts", params={
     "fields": "name,instagram_business_account{id,username}", "access_token": token}, timeout=30).json()
 if "error" in sayfalar:
-    raise SystemExit(f"Sayfalar okunamadı: {sayfalar['error'].get('message')}")
+    raise SystemExit(f"Sayfalar okunamadı: {_gizle(sayfalar['error'].get('message'))}")
 
 hesaplar = [(s["name"], s["instagram_business_account"]) for s in sayfalar.get("data", []) if s.get("instagram_business_account")]
 if not hesaplar:
