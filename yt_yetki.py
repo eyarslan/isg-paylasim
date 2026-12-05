@@ -15,8 +15,12 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 sys.stdout.reconfigure(encoding="utf-8")
 DEPO = "eyarslan/isg-paylasim"
 dosya = Path(__file__).with_name("client_secret.json")
-if not dosya.exists():
-    raise SystemExit("client_secret.json bulunamadı (KURULUM.md, YouTube bölümü).")
+if not dosya.exists():  # Google Cloud'dan indirilen en yeni client_secret_*.json dosyasını İndirilenler'de ara
+    adaylar = sorted((Path.home() / "Downloads").glob("client_secret*.json"), key=lambda p: p.stat().st_mtime)
+    if not adaylar:
+        raise SystemExit("client_secret.json bulunamadı (KURULUM.md, YouTube bölümü).")
+    dosya = adaylar[-1]
+print("OAuth istemci dosyası:", dosya.name)
 
 akis = InstalledAppFlow.from_client_secrets_file(str(dosya), ["https://www.googleapis.com/auth/youtube.upload"])
 kimlik = akis.run_local_server(port=0, access_type="offline", prompt="consent")
