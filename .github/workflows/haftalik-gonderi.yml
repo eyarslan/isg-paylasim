@@ -1,0 +1,74 @@
+name: İSG Paylaşımı (3 günde bir)
+
+on:
+  schedule:
+    - cron: "0 16 * * *"   # Her gün 16:00 UTC = 19:00 Türkiye; betik yalnızca 3 günde bir paylaşır
+  workflow_dispatch:
+    inputs:
+      zorla:
+        description: "Bugün paylaşım günü olmasa da paylaş"
+        type: boolean
+        default: false
+      tur:
+        description: "İçerik türü (boş = takvime göre)"
+        type: choice
+        options: ["", vaka, rehber]
+        default: ""
+      sadece:
+        description: "Yalnızca bir platform (boş = ikisi de)"
+        type: choice
+        options: ["", instagram, youtube]
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: isg-paylasim
+
+jobs:
+  paylas:
+    runs-on: windows-latest   # Georgia / Segoe UI / Bahnschrift fontları hazır gelir
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Bugün paylaşım günü mü?
+        id: plan
+        run: python isg_bot.py plan
+
+      - name: Seslendirmeli video üret
+        if: steps.plan.outputs.paylas == 'true' || inputs.zorla
+        run: |
+          if ("${{ inputs.tur }}") { python isg_bot.py uret --tur "${{ inputs.tur }}" } else { python isg_bot.py uret }
+          python isg_bot.py temizle --gun 21
+
+      - name: Depoya yükle (GitHub Pages herkese açık adres verir)
+        if: steps.plan.outputs.paylas == 'true' || inputs.zorla
+        run: |
+          git config user.name "isg-bot"
+          git config user.email "isg-bot@users.noreply.github.com"
+          git add -A gonderiler
+          git commit -m "İSG paylaşımı $(Get-Date -Format yyyy-MM-dd)"
+          git push
+
+      - name: Instagram + YouTube'da yayınla
+        if: steps.plan.outputs.paylas == 'true' || inputs.zorla
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          if ("${{ inputs.sadece }}") { python isg_bot.py yayinla --sadece "${{ inputs.sadece }}" } else { python isg_bot.py yayinla }

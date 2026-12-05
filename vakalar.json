@@ -1,0 +1,452 @@
+[
+ {
+  "kanca": "Sadece 5 dakikalık bir işti...",
+  "baslik": "Korkuluksuz İskeleden Düşme",
+  "olay": "Bir şantiyede işçi, kısa sürecek bir iş için emniyet kemerini bağlamadan korkuluksuz iskeleye çıktı ve dengesini kaybetti.",
+  "nedenler": [
+   "Emniyet kemeri bağlanmadı",
+   "İskelede korkuluk yoktu",
+   "\"Kısa iş\" diye risk küçümsendi"
+  ],
+  "onlemler": [
+   "Korkuluk ve topuk levhası şart",
+   "Kemer her zaman ankraja bağlı",
+   "Süre ne olursa olsun kural aynı"
+  ]
+ },
+ {
+  "kanca": "Makine kapalı sanıyordu...",
+  "baslik": "Bakımda Çalışan Makine",
+  "olay": "Bakım yapan teknisyen elini makineye soktuğu sırada başka bir çalışan makineyi çalıştırdı.",
+  "nedenler": [
+   "Enerji kilitlenmedi",
+   "Uyarı etiketi asılmadı",
+   "Ekip içi iletişim yoktu"
+  ],
+  "onlemler": [
+   "Kilitleme ve etiketleme (LOTO)",
+   "Sıfır enerji doğrulaması",
+   "Kilidi yalnızca takan kişi açar"
+  ]
+ },
+ {
+  "kanca": "Arkadaşını kurtarmak için içeri girdi...",
+  "baslik": "Kapalı Alanda Zincirleme Kaza",
+  "olay": "Bir tank içinde fenalaşan işçiyi kurtarmaya giren iki çalışan da zehirli gaz nedeniyle bayıldı.",
+  "nedenler": [
+   "Girmeden gaz ölçümü yapılmadı",
+   "Çalışma izni alınmadı",
+   "Kurtarma planı ve ekipmanı yoktu"
+  ],
+  "onlemler": [
+   "Önce gaz ölçümü, sonra giriş",
+   "Dışarıda mutlaka gözcü",
+   "Eğitimsiz kurtarma girişimi yok"
+  ]
+ },
+ {
+  "kanca": "Islak zemin, aşınmış kablo...",
+  "baslik": "Elektrik Çarpması",
+  "olay": "Islak zeminde çalışan işçi, yalıtımı hasarlı uzatma kablosuna dokunduğunda elektrik çarptı.",
+  "nedenler": [
+   "Hasarlı kablo kullanıldı",
+   "Kaçak akım rölesi çalışmıyordu",
+   "Islak ortam önlemi alınmadı"
+  ],
+  "onlemler": [
+   "Kabloları her gün kontrol et",
+   "Kaçak akım rölesini test et",
+   "Islak alanda uygun ekipman"
+  ]
+ },
+ {
+  "kanca": "Geri geri giderken kimseyi görmedi...",
+  "baslik": "Forklift Çarpması",
+  "olay": "Depoda geri manevra yapan forklift, yaya yolu ayrılmamış alanda yürüyen çalışana çarptı.",
+  "nedenler": [
+   "Yaya ve araç yolu ayrılmamıştı",
+   "Görüş açısı yükle kapanmıştı",
+   "Geri vites ikazı çalışmıyordu"
+  ],
+  "onlemler": [
+   "Yaya yollarını işaretle ve ayır",
+   "Görüş kapalıysa yönlendirici kullan",
+   "Sesli ve ışıklı ikazı çalışır tut"
+  ]
+ },
+ {
+  "kanca": "Tüm yük beline bindi...",
+  "baslik": "Yanlış Kaldırma, Kalıcı Hasar",
+  "olay": "Ağır kolileri tek başına ve belini bükerek kaldıran depo çalışanında bel fıtığı gelişti.",
+  "nedenler": [
+   "Yanlış kaldırma tekniği",
+   "Yardımcı ekipman kullanılmadı",
+   "Eğitim verilmemişti"
+  ],
+  "onlemler": [
+   "Dizleri bük, yükü vücuda yakın tut",
+   "Ağır yükte transpalet veya yardım",
+   "Elle taşıma eğitimi"
+  ]
+ },
+ {
+  "kanca": "Bir kıvılcım yetti...",
+  "baslik": "Kaynak Kıvılcımından Yangın",
+  "olay": "Kaynak yapılan alanın yakınındaki karton ve ambalaj malzemeleri kıvılcımla tutuşarak yangın çıktı.",
+  "nedenler": [
+   "Yanıcı malzeme kaldırılmadı",
+   "Sıcak çalışma izni alınmadı",
+   "Yangın gözcüsü yoktu"
+  ],
+  "onlemler": [
+   "Çalışma alanını yanıcılardan temizle",
+   "Sıcak çalışma izni sistemi",
+   "İş sonrası 30 dk yangın kontrolü"
+  ]
+ },
+ {
+  "kanca": "Gözlük 'rahatsız ediyordu'...",
+  "baslik": "Taşlamada Göz Yaralanması",
+  "olay": "Koruyucu gözlük takmadan taşlama yapan işçinin gözüne metal çapak kaçtı.",
+  "nedenler": [
+   "Koruyucu gözlük takılmadı",
+   "Taşlama siperi sökülmüştü",
+   "Denetim yapılmıyordu"
+  ],
+  "onlemler": [
+   "Gözlük + yüz siperi zorunlu",
+   "Makine koruyucusu asla sökülmez",
+   "Düzenli saha denetimi"
+  ]
+ },
+ {
+  "kanca": "Kazı derindi, iksa yoktu...",
+  "baslik": "Kazıda Göçük",
+  "olay": "Derin bir kanalda çalışan işçinin üzerine, desteklenmemiş kazı duvarı göçtü.",
+  "nedenler": [
+   "İksa ve şevlendirme yapılmadı",
+   "Kazı kenarına toprak yığıldı",
+   "Zemin etüdü dikkate alınmadı"
+  ],
+  "onlemler": [
+   "Derin kazıda iksa zorunlu",
+   "Kenardan malzeme uzak",
+   "Her vardiya öncesi kazı kontrolü"
+  ]
+ },
+ {
+  "kanca": "Merdivenin son basamağı...",
+  "baslik": "Merdivenden Düşme",
+  "olay": "Ampul değiştirmek için tek başına merdivenin en üst basamağına çıkan çalışan dengesini kaybetti.",
+  "nedenler": [
+   "En üst basamakta çalışıldı",
+   "Merdiven sabitlenmedi",
+   "Üç nokta temas kuralı unutuldu"
+  ],
+  "onlemler": [
+   "En üst 2 basamağa çıkma",
+   "Merdiveni sabitle veya tutturt",
+   "Uygun yükseklikte platform kullan"
+  ]
+ },
+ {
+  "kanca": "Kimyasal yanlış şişedeydi...",
+  "baslik": "Etiketsiz Kimyasal",
+  "olay": "Su şişesine boşaltılan temizlik kimyasalı, su sanılarak içildi.",
+  "nedenler": [
+   "Kimyasal etiketsiz kaba aktarıldı",
+   "Gıda kapları kullanıldı",
+   "Güvenlik Bilgi Formu bilinmiyordu"
+  ],
+  "onlemler": [
+   "Kimyasal yalnızca orijinal kabında",
+   "Gıda kabına asla kimyasal yok",
+   "GBF eğitimi ve etiketleme"
+  ]
+ },
+ {
+  "kanca": "Bol kıyafet, dönen mil...",
+  "baslik": "Dönen Makineye Kapılma",
+  "olay": "Bol iş önlüğüyle torna tezgahında çalışan işçinin kıyafeti dönen parçaya takıldı.",
+  "nedenler": [
+   "Bol kıyafet ve sarkan aksesuar",
+   "Koruyucu kapak açıktı",
+   "Acil stop uzaktaydı"
+  ],
+  "onlemler": [
+   "Dar, uygun iş kıyafeti",
+   "Hareketli parçalar korunaklı",
+   "Acil stop her an erişilebilir"
+  ]
+ },
+ {
+  "kanca": "Yük havada, insan altında...",
+  "baslik": "Asılı Yükün Düşmesi",
+  "olay": "Vinçle taşınan malzemenin sapanı koptu; yükün altında bekleyen işçi yaralandı.",
+  "nedenler": [
+   "Sapan kontrolü yapılmadı",
+   "Yük altında durulması engellenmedi",
+   "Kapasite aşıldı"
+  ],
+  "onlemler": [
+   "Kaldırma ekipmanı periyodik kontrolü",
+   "Yük altında kimse durmaz",
+   "Kapasite etiketine uy"
+  ]
+ },
+ {
+  "kanca": "Sıcak bir öğleden sonra...",
+  "baslik": "Sahada Sıcak Çarpması",
+  "olay": "Temmuz öğleninde molasız ve susuz çalışan işçi bilincini kaybetti.",
+  "nedenler": [
+   "Yeterli su ve mola verilmedi",
+   "Ağır iş en sıcak saatteydi",
+   "Belirtiler ciddiye alınmadı"
+  ],
+  "onlemler": [
+   "Gölge, su ve düzenli mola",
+   "Ağır işleri serin saatlere al",
+   "Baş dönmesinde işi hemen durdur"
+  ]
+ },
+ {
+  "kanca": "Tüp devrildi, vana kırıldı...",
+  "baslik": "Devrilen Gaz Tüpü",
+  "olay": "Zincirle sabitlenmemiş basınçlı gaz tüpü devrildi, vanası kırılarak tüp kontrolsüz hareket etti.",
+  "nedenler": [
+   "Tüp sabitlenmemişti",
+   "Koruma başlığı takılı değildi",
+   "Depolama alanı düzensizdi"
+  ],
+  "onlemler": [
+   "Tüpler dik ve zincirli",
+   "Taşırken koruma başlığı takılı",
+   "Ayrı, havalandırmalı depolama"
+  ]
+ },
+ {
+  "kanca": "Telefona sadece bir saniye baktı...",
+  "baslik": "Görev Sırasında Trafik Kazası",
+  "olay": "Şirket aracıyla müşteri ziyaretine giden çalışan, telefonuna baktığı anda öndeki araca çarptı.",
+  "nedenler": [
+   "Sürüşte telefon kullanımı",
+   "Yorgunluk ve zaman baskısı",
+   "Güvenli sürüş eğitimi yoktu"
+  ],
+  "onlemler": [
+   "Sürüşte telefon yok",
+   "Gerçekçi seyahat planlaması",
+   "Güvenli sürüş eğitimi"
+  ]
+ },
+ {
+  "kanca": "Dökülen yağı kimse temizlemedi...",
+  "baslik": "Kaygan Zeminde Kayma",
+  "olay": "Üretim alanında dökülen yağ temizlenmedi; geçen çalışan kayarak düştü ve bileği kırıldı.",
+  "nedenler": [
+   "Döküntü hemen temizlenmedi",
+   "Uyarı levhası konmadı",
+   "Kaymaz ayakkabı kullanılmıyordu"
+  ],
+  "onlemler": [
+   "Dökülen sıvıyı anında temizle",
+   "Islak zemin uyarısı koy",
+   "Kaymaz tabanlı iş ayakkabısı"
+  ]
+ },
+ {
+  "kanca": "Raf çok doluydu...",
+  "baslik": "Devrilen Depo Rafı",
+  "olay": "Taşıma kapasitesinin üzerinde yüklenen ve duvara sabitlenmemiş raf, çalışanın üzerine devrildi.",
+  "nedenler": [
+   "Raf kapasitesi aşıldı",
+   "Raf sabitlenmemişti",
+   "Ağır yükler üst rafa kondu"
+  ],
+  "onlemler": [
+   "Kapasite etiketine uy",
+   "Rafları zemine/duvara sabitle",
+   "Ağır malzeme alt rafa"
+  ]
+ },
+ {
+  "kanca": "İlk haftasıydı...",
+  "baslik": "Yeni Çalışanın Kazası",
+  "olay": "İşe yeni başlayan çalışan, eğitim almadan kullandığı preste parmağını sıkıştırdı.",
+  "nedenler": [
+   "İşe başlamadan eğitim verilmedi",
+   "Deneyimli biriyle eşleştirilmedi",
+   "Makine koruyucusu yetersizdi"
+  ],
+  "onlemler": [
+   "İşbaşı İSG eğitimi zorunlu",
+   "Usta-çırak eşleştirmesi",
+   "Çift el kumanda ve koruyucu"
+  ]
+ },
+ {
+  "kanca": "Gürültüye alıştığını sanıyordu...",
+  "baslik": "Sessiz Gelen İşitme Kaybı",
+  "olay": "Yıllarca kulak koruyucu takmadan gürültülü atölyede çalışan çalışanda kalıcı işitme kaybı tespit edildi.",
+  "nedenler": [
+   "Kulak koruyucu kullanılmadı",
+   "Gürültü ölçümü yapılmadı",
+   "Periyodik işitme testi aksatıldı"
+  ],
+  "onlemler": [
+   "Gürültülü alanda kulak koruyucu",
+   "Düzenli gürültü ölçümü",
+   "Periyodik odyometri testi"
+  ]
+ },
+ {
+  "kanca": "Zemin sağlam görünüyordu...",
+  "baslik": "Kırılgan Çatıdan Düşme",
+  "olay": "Çatıda tamir yapan işçi, sağlam sandığı şeffaf aydınlatma paneline bastı; panel kırılarak aşağı düştü.",
+  "nedenler": [
+   "Kırılgan yüzey işaretlenmemişti",
+   "Yürüme platformu kullanılmadı",
+   "Düşmeye karşı ağ ya da kemer yoktu"
+  ],
+  "onlemler": [
+   "Kırılgan yüzeyleri işaretle ve kapat",
+   "Yürüme platformu kullan",
+   "Güvenlik ağı ve emniyet kemeri"
+  ]
+ },
+ {
+  "kanca": "Bom havai hatta değdi...",
+  "baslik": "Vincin Enerji Hattına Teması",
+  "olay": "Mobil vinç bomu, çalışma alanının üzerinden geçen enerji hattına temas etti; yükü yönlendiren işçi elektrik çarpmasına maruz kaldı.",
+  "nedenler": [
+   "Enerji hattı mesafesi hesaba katılmadı",
+   "İşaretçi kullanılmadı",
+   "Hattın enerjisi kesilmedi"
+  ],
+  "onlemler": [
+   "Hatlara güvenli mesafeyi koru",
+   "İşaretçi ile kontrollü manevra",
+   "Gerekirse enerji kesintisi talep et"
+  ]
+ },
+ {
+  "kanca": "Kapıyı soğuk diye kapattılar...",
+  "baslik": "Jeneratörden Karbonmonoksit Zehirlenmesi",
+  "olay": "Kış günü kapalı bir depoda çalıştırılan jeneratörün egzoz gazı birikti; içerideki iki çalışan baş ağrısı ve baygınlık geçirdi.",
+  "nedenler": [
+   "Jeneratör kapalı alanda çalıştırıldı",
+   "Havalandırma yoktu",
+   "CO dedektörü bulunmuyordu"
+  ],
+  "onlemler": [
+   "Jeneratörleri açık alanda çalıştır",
+   "Sürekli havalandırma sağla",
+   "CO dedektörü kullan"
+  ]
+ },
+ {
+  "kanca": "Eğimli zeminde dönüş yaptı...",
+  "baslik": "İş Makinesinin Devrilmesi",
+  "olay": "Eğimli arazide dönüş yapan kazıcı yükleyici devrildi; emniyet kemeri takmayan operatör kabinden fırladı.",
+  "nedenler": [
+   "Eğimde yanlış manevra",
+   "Operatör kemer takmadı",
+   "Zemin etüdü yapılmadı"
+  ],
+  "onlemler": [
+   "Eğimde dönüş yapmadan önce değerlendir",
+   "Kabin içinde kemer zorunlu",
+   "Devrilmeye karşı korumalı kabin (ROPS)"
+  ]
+ },
+ {
+  "kanca": "Gözlük cebindeydi...",
+  "baslik": "Kimyasal Sıçraması",
+  "olay": "Asit transferi yapan çalışanın yüzüne kimyasal sıçradı; koruyucu gözlük takmadığı için gözü yandı.",
+  "nedenler": [
+   "Yüz ve göz koruyucu kullanılmadı",
+   "Açık kaptan elle aktarma yapıldı",
+   "Göz duşu uzaktaydı"
+  ],
+  "onlemler": [
+   "Yüz siperi ve kimyasal gözlük",
+   "Pompa ile kapalı transfer",
+   "Göz duşu iş noktasına yakın"
+  ]
+ },
+ {
+  "kanca": "Toz görünmez bir tehlikeydi...",
+  "baslik": "Silo İçinde Toz Patlaması",
+  "olay": "Un silosunda biriken ince toz, bakım sırasında oluşan bir kıvılcımla tutuştu ve patlama meydana geldi.",
+  "nedenler": [
+   "Toz birikimi temizlenmedi",
+   "Patlayıcı ortam değerlendirmesi yoktu",
+   "Kıvılcım çıkaran ekipman kullanıldı"
+  ],
+  "onlemler": [
+   "Düzenli toz temizliği",
+   "Patlamadan korunma dokümanı",
+   "Ex-proof ekipman ve sıcak iş izni"
+  ]
+ },
+ {
+  "kanca": "Sıkışmış parçayı elle almak istedi...",
+  "baslik": "Dilimleme Makinesinde Kesik",
+  "olay": "Gıda üretiminde çalışan personel, çalışan dilimleme makinesine sıkışan ürünü elle çıkarmaya çalışırken parmağını kesti.",
+  "nedenler": [
+   "Makine durdurulmadan müdahale",
+   "Ürün itici aparat kullanılmadı",
+   "Koruyucu yetersizdi"
+  ],
+  "onlemler": [
+   "Müdahaleden önce makineyi durdur",
+   "İtici aparat ve kesilmez eldiven",
+   "Kilitlemeli koruyucu kapak"
+  ]
+ },
+ {
+  "kanca": "Rüzgar bir anda güçlendi...",
+  "baslik": "Bağlanmamış İskelenin Devrilmesi",
+  "olay": "Cepheye ankrajlanmamış seyyar iskele, kuvvetli rüzgarda devrildi; üzerindeki işçi yaralandı.",
+  "nedenler": [
+   "İskele yapıya bağlanmadı",
+   "Rüzgar uyarısı dikkate alınmadı",
+   "İskele kontrol kartı yoktu"
+  ],
+  "onlemler": [
+   "İskeleyi yapıya ankrajla",
+   "Kuvvetli rüzgarda çalışmayı durdur",
+   "Yetkin kişiden iskele kontrolü"
+  ]
+ },
+ {
+  "kanca": "Kimse arkaya bakmadı...",
+  "baslik": "Şantiyede Geri Manevra Kazası",
+  "olay": "Hafriyat kamyonu şantiyede geri manevra yaparken arkada ölçüm yapan teknikere çarptı.",
+  "nedenler": [
+   "Yönlendirici kullanılmadı",
+   "Geri vites ikazı arızalıydı",
+   "Araç ve yaya alanları ayrılmamıştı"
+  ],
+  "onlemler": [
+   "Geri manevrada işaretçi",
+   "İkaz ve kameraları çalışır tut",
+   "Trafik planı ve yaya yolları"
+  ]
+ },
+ {
+  "kanca": "Kalıp söküldüğü anda...",
+  "baslik": "Erken Sökülen Kalıbın Çökmesi",
+  "olay": "Beton yeterli dayanıma ulaşmadan sökülen döşeme kalıbı çöktü; altında çalışan işçiler yaralandı.",
+  "nedenler": [
+   "Kalıp erken söküldü",
+   "Mühendis onayı alınmadı",
+   "Altta çalışma kısıtlanmadı"
+  ],
+  "onlemler": [
+   "Söküm için beton dayanımını bekle",
+   "Teknik sorumlu onayı",
+   "Söküm alanına giriş yasağı"
+  ]
+ }
+]

@@ -1,0 +1,37 @@
+{
+  "_not": "Instagram gönderi başına en fazla 5 hashtag kabul ediyor; sistem 2 genel + 2 konuya özel + 1 marka etiketi seçer. YouTube'da toplam 15'i geçmeyin.",
+
+  "instagram_genel": {
+    "vaka": ["#işgüvenliği", "#iskazası"],
+    "rehber": ["#işgüvenliği", "#isg"]
+  },
+  "instagram_marka": ["#osgb", "#işsağlığıvegüvenliği", "#güvenlikkültürü", "#işgüvenliğiuzmanı"],
+
+  "konu": [
+    {"anahtar": "Yüksek|İskele|Merdiven|Çatı", "etiket": ["#yüksekteçalışma", "#iskele"], "kelime": "yüksekte çalışma güvenliği"},
+    {"anahtar": "Elektrik|Enerji Hattı", "etiket": ["#elektrikgüvenliği", "#elektrik"], "kelime": "elektrik güvenliği"},
+    {"anahtar": "Yangın|Kaynak|Kıvılcım|Patlama|Sıcak İş", "etiket": ["#yangıngüvenliği", "#yangın"], "kelime": "yangın güvenliği"},
+    {"anahtar": "KKD|Koruyucu Donanım|Göz|El Yaralanma|Kimyasal Sıçrama|Taşlama", "etiket": ["#kkd", "#baret"], "kelime": "kişisel koruyucu donanım"},
+    {"anahtar": "Forklift|Depo|Raf|İstifleme", "etiket": ["#forklift", "#depo"], "kelime": "forklift ve depo güvenliği"},
+    {"anahtar": "Kimyasal|Toz|Etiketsiz", "etiket": ["#kimyasalgüvenlik", "#kimya"], "kelime": "kimyasal güvenliği"},
+    {"anahtar": "Kazı|Göçük|Kalıp|Kalıb|Şantiye|İş Makine|Vinç|Asılı Yük", "etiket": ["#şantiye", "#inşaat"], "kelime": "şantiye ve inşaat güvenliği"},
+    {"anahtar": "Kapalı Alan|Karbonmonoksit|Tank", "etiket": ["#kapalıalan", "#gazölçümü"], "kelime": "kapalı alanda çalışma"},
+    {"anahtar": "Makine|Kilitleme|Dönen|Dilimleme|Pres|Titreşim|El Aletleri", "etiket": ["#makinegüvenliği", "#loto"], "kelime": "makine güvenliği"},
+    {"anahtar": "İlk Yardım|Hekim|Meslek Hastalık|Hijyen", "etiket": ["#ilkyardım", "#işyerihekimi"], "kelime": "ilk yardım ve sağlık gözetimi"},
+    {"anahtar": "Deprem|Acil Durum", "etiket": ["#deprem", "#acildurum"], "kelime": "acil durum ve deprem hazırlığı"},
+    {"anahtar": "Ergonomi|Taşıma|Kaldırma|Ofis", "etiket": ["#ergonomi", "#belağrısı"], "kelime": "ergonomi ve elle taşıma"},
+    {"anahtar": "Gürültü|İşitme", "etiket": ["#gürültü", "#işitmekaybı"], "kelime": "gürültü ve işitme koruma"},
+    {"anahtar": "Trafik|Geri Manevra|Araç", "etiket": ["#trafikgüvenliği", "#güvenlisürüş"], "kelime": "araç ve trafik güvenliği"},
+    {"anahtar": "Sıcak Çarpması|Sıcak Hava|Soğuk", "etiket": ["#sıcakçarpması", "#sahaçalışması"], "kelime": "sıcak ve soğukta çalışma"},
+    {"anahtar": "Kaygan|Kayma|Düşme", "etiket": ["#kaymadüşme", "#düzenvetemizlik"], "kelime": "kayma ve düşme kazaları"},
+    {"anahtar": "Basınçlı|Tüp", "etiket": ["#basınçlıkap", "#gaztüpü"], "kelime": "basınçlı kap güvenliği"},
+    {"anahtar": "Stres|Psikososyal|Vardiya|Gece|Alkol", "etiket": ["#çalışansağlığı", "#işsağlığı"], "kelime": "çalışan sağlığı"},
+    {"anahtar": "Yeni|Genç|Eğitim", "etiket": ["#isgeğitimi", "#işgüvenliğieğitimi"], "kelime": "İSG eğitimi"},
+    {"anahtar": "Yükümlülük|Hak ve|İşveren|Bildirim|Alt İşveren|Yüklenici|İzin Sistemi", "etiket": ["#isgmevzuatı", "#6331"], "kelime": "İSG mevzuatı"},
+    {"anahtar": "Kültür|Ramak Kala|5S|Düzen|Değerlendirme|Risk", "etiket": ["#güvenlikkültürü", "#ramakkala"], "kelime": "güvenlik kültürü"}
+  ],
+  "konu_varsayilan": {"etiket": ["#riskanalizi", "#safetyfirst"], "kelime": "risk analizi"},
+
+  "youtube_hashtag": ["#işgüvenliği", "#iskazası", "#isg", "#shorts", "#osgb"],
+  "youtube_etiket": ["iş güvenliği", "isg", "iş kazası", "iş kazası analizi", "iş kazası nasıl önlenir", "iş sağlığı ve güvenliği", "osgb", "osgb istanbul", "iş güvenliği eğitimi", "iş güvenliği uzmanı", "güvenlik kültürü", "safety", "work safety", "shorts"]
+}
