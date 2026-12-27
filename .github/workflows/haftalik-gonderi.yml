@@ -2,7 +2,9 @@ name: İSG Paylaşımı (3 günde bir)
 
 on:
   schedule:
-    - cron: "0 16 * * *"   # Her gün 16:00 UTC = 19:00 Türkiye; betik yalnızca 3 günde bir paylaşır
+    # GitHub zamanlı işleri 3-20 saat geciktirebiliyor. Bu yüzden her saat denenir:
+    # "karar" işi paylaşım günü değilse ya da paylaşım yapıldıysa hemen biter, erken geldiyse 18:55'e kadar bekler.
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       zorla:
@@ -27,7 +29,24 @@ concurrency:
   group: isg-paylasim
 
 jobs:
+  karar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    outputs:
+      paylas: ${{ steps.karar.outputs.paylas }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main              # sırada beklerken yapılan paylaşımı da görsün
+      - id: karar
+        run: python3 isg_bot.py karar
+      - name: Paylaşım saatini bekle
+        if: github.event_name == 'schedule' && steps.karar.outputs.paylas == 'true'
+        run: sleep ${{ steps.karar.outputs.bekle }}
+
   paylas:
+    needs: karar
+    if: needs.karar.outputs.paylas == 'true' || inputs.zorla
     runs-on: windows-latest   # Georgia / Segoe UI / Bahnschrift fontları hazır gelir
     timeout-minutes: 45
     defaults:
@@ -35,6 +54,8 @@ jobs:
         shell: pwsh
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -43,18 +64,12 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Bugün paylaşım günü mü?
-        id: plan
-        run: python isg_bot.py plan
-
       - name: Seslendirmeli video üret
-        if: steps.plan.outputs.paylas == 'true' || inputs.zorla
         run: |
           if ("${{ inputs.tur }}") { python isg_bot.py uret --tur "${{ inputs.tur }}" } else { python isg_bot.py uret }
           python isg_bot.py temizle --gun 21
 
       - name: Depoya yükle (GitHub Pages herkese açık adres verir)
-        if: steps.plan.outputs.paylas == 'true' || inputs.zorla
         run: |
           git config user.name "isg-bot"
           git config user.email "isg-bot@users.noreply.github.com"
@@ -63,7 +78,6 @@ jobs:
           git push
 
       - name: Instagram + YouTube'da yayınla
-        if: steps.plan.outputs.paylas == 'true' || inputs.zorla
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}

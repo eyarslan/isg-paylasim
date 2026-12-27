@@ -7,6 +7,7 @@ Her videonun sonunda firma iletişim bilgileri yer alır.
 
 Komutlar:
   python isg_bot.py plan     [--tarih T]             bugün paylaşım günü mü?
+  python isg_bot.py karar                            şimdi paylaşılsın mı, ne kadar beklensin? (zamanlı iş kullanır)
   python isg_bot.py uret     [--tarih T] [--tur X]   gonderiler/<tarih>/ içine her şeyi üretir
   python isg_bot.py yayinla  [--tarih T] [--sadece instagram|youtube]
   python isg_bot.py temizle  [--gun 21]              eski gönderi klasörlerini siler
@@ -44,15 +45,49 @@ def plan(tarih: dt.date, ayar: dict) -> tuple[bool, int]:
     return gun >= 0 and gun % aralik == 0, max(0, gun) // aralik
 
 
+def karar(simdi: dt.datetime, ayar: dict, paylasilan: list[dt.date]) -> tuple[bool, int]:
+    """(şimdi paylaşılsın mı, kaç saniye beklensin). GitHub zamanlı işleri saatlerce geciktirdiği için iş gün içinde
+    defalarca denenir: saatinden erken başlayan bekler, paylaşım yapılmışsa atlar, kaçırılan gün ertesi akşam tamamlanır."""
+    gun = (simdi.date() - dt.date.fromisoformat(ayar["baslangic_tarihi"])).days
+    if gun < 0:
+        return False, 0
+    sira_gunu = simdi.date() - dt.timedelta(days=gun % ayar.get("paylasim_araligi_gun", 3))
+    if any(t >= sira_gunu for t in paylasilan):
+        return False, 0
+    saat, dakika = map(int, ayar.get("paylasim_saati", "19:00").split(":"))
+    hedef = simdi.replace(hour=saat, minute=dakika, second=0, microsecond=0)
+    if simdi < hedef - dt.timedelta(hours=4) or simdi > hedef + dt.timedelta(hours=3):
+        return False, 0
+    return True, max(0, int((hedef - dt.timedelta(minutes=5) - simdi).total_seconds()))   # video üretimi birkaç dakika sürer
+
+
+def paylasilan_gunler() -> list[dt.date]:
+    out = []
+    for m in CIKTI.glob("*/meta.json"):
+        try:
+            out.append(dt.date.fromisoformat(m.parent.name))
+        except ValueError:
+            pass
+    return out
+
+
 def konu_sec(sira: int, tarih: dt.date) -> dict:
     """Mevsimlik konular ('hafta' alanı) kendi haftalarında öne alınır; diğerleri sırayla döner."""
-    konular = oku("icerik.json")
-    hafta = tarih.isocalendar()[1]
-    for k in konular:
-        if "hafta" in k and abs(k["hafta"] - hafta) <= 1:
-            return k
+    konular, ayar = oku("icerik.json"), oku("ayarlar.json")
     serbest = [k for k in konular if "hafta" not in k]
-    return serbest[sira % len(serbest)]
+    bas, adim = dt.date.fromisoformat(ayar["baslangic_tarihi"]), ayar.get("paylasim_araligi_gun", 3) * len(TURLER)
+    son, sayac, secilen = {}, 0, None      # son: mevsimlik konunun en son çıktığı gün
+    for s in range(sira + 1):              # takvim baştan yürütülür: mevsimlik konu kendi döneminde yalnız bir kez çıkar
+        gun = bas + dt.timedelta(days=adim * s + adim // len(TURLER) * TURLER.index("rehber"))
+        hafta = gun.isocalendar()[1]
+        secilen = next((k for k in konular if "hafta" in k and abs(k["hafta"] - hafta) <= 1
+                        and (gun - son.get(k["baslik"], dt.date.min)).days > 60), None)
+        if secilen:
+            son[secilen["baslik"]] = gun
+        else:
+            secilen = serbest[sayac % len(serbest)]
+            sayac += 1
+    return secilen
 
 
 # ---------------------------------------------------------------- açıklamalar
@@ -180,6 +215,7 @@ def temizle(gun: int):
 def main():
     p = argparse.ArgumentParser(description="EYARSLAN OSGB İSG içerik botu")
     alt = p.add_subparsers(dest="komut", required=True)
+    alt.add_parser("karar")
     for ad in ("plan", "uret", "yayinla"):
         a = alt.add_parser(ad)
         a.add_argument("--tarih", help="YYYY-AA-GG (varsayılan: bugün, Türkiye saati)")
@@ -191,13 +227,18 @@ def main():
     a = p.parse_args()
 
     ayar = oku("ayarlar.json")
-    bugun = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=3)).date()
+    simdi = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=3)).replace(tzinfo=None)   # Türkiye saati
+    bugun = simdi.date()
     tarih = dt.date.fromisoformat(a.tarih) if getattr(a, "tarih", None) else bugun
 
     if a.komut == "plan":
         evet, sira = plan(tarih, ayar)
         print(f"{tarih}: {'PAYLAŞIM GÜNÜ — ' + TURLER[sira % len(TURLER)] if evet else 'paylaşım yok'}")
         gh_cikti(paylas=str(evet).lower())
+    elif a.komut == "karar":
+        evet, bekle = karar(simdi, ayar, paylasilan_gunler())
+        print(f"{simdi:%d.%m.%Y %H:%M}: " + (f"paylaşılacak, {bekle // 60} dk beklenecek" if evet else "şimdi paylaşım yok"))
+        gh_cikti(paylas=str(evet).lower(), bekle=bekle)
     elif a.komut == "uret":
         uret(tarih, a.tur, ayar)
     elif a.komut == "yayinla":
